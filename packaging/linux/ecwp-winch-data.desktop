@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ECWP Winch Data
+Comment=Winch data logging, display and wire logs
+Exec=/opt/ecwp-winch-data/ECWP_Winch_Data_Program.Desktop
+Icon=ecwp-winch-data
+Terminal=false
+Categories=Science;Utility;
