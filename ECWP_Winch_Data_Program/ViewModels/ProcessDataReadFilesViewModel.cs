@@ -580,7 +580,7 @@ namespace ViewModels
             //set the name of the config file
             string fileName = "ProcessConfig.txt";
             //set the path to application directory
-            string destPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, fileName);
+            string destPath = AppPaths.SettingsFile(fileName);
             try
             {
                 using (StreamReader stream = new StreamReader(destPath))

@@ -24,7 +24,7 @@
             //Set filname
             string fileName = "ecwp_dataconf.txt";
             //Set path to save config file (Application directory)
-            string destPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, fileName);
+            string destPath = AppPaths.SettingsFile(fileName);
             ConfigDataStore conf = _configDataStore;
             //Check for old file and remove old file
             if (File.Exists(destPath))
@@ -414,7 +414,7 @@
             //set the name of the config file
             string fileName = "ecwp_dataconf.txt";
             //set the path to application directory
-            string destPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, fileName);
+            string destPath = AppPaths.SettingsFile(fileName);
             CommunicationModel tempComms = new();
             WinchModel winch = new();
             //winch = null;

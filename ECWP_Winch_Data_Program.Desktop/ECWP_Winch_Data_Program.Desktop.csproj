@@ -22,7 +22,7 @@
     <Content Include="ECWP Icon.ico" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\..\..\..\..\..\..\repos\ECWP_Winch_Data_Program\ECWP_Winch_Data_Program\Assets\ECWPLogo.jpg">
+    <None Include="..\ECWP_Winch_Data_Program\Assets\ECWPLogo.jpg">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>

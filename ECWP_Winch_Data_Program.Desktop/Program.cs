@@ -1,6 +1,7 @@
 ﻿using Avalonia;
 using ViewModels;
 using System;
+using System.Globalization;
 
 namespace ECWP_Winch_Data_Program.Desktop;
 
@@ -17,6 +18,12 @@ class Program
     //Updated Void Main to include Exception Logger
     public static void Main(string[] args)
     {
+        // Winch data, settings and logs are written and read with a "." decimal point and
+        // commas between fields, whatever the computer's regional settings: a locale with a
+        // decimal comma (most of Europe) would otherwise misread and miswrite every number.
+        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+        CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+
         ExceptionLogger.RegisterUnhandledExceptionLogging(); // Register the logger
 
         BuildAvaloniaApp()
