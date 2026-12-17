@@ -93,8 +93,8 @@
                         {
                             case "TCP Client":
                                 {
-                                    TcpListener server = null;
-                                    TcpClient client = null;
+                                    TcpListener? server = null;
+                                    TcpClient? client = null;
 
                                     try
                                     {
@@ -154,7 +154,7 @@
                                         string msg = $"SocketException: {e.Message}";
                                         await MessageBoxViewModel.DisplayMessage(msg);
                                     }
-                                    server.Stop();
+                                    server?.Stop();
                                     if (client != null)
                                     {
                                         client.Close();
@@ -369,10 +369,10 @@
             //Write data to graphing view model
             winch.ChartData.AddData(latest, winch.LiveData, winch.ChartTimeSpan);
             //Set text color based on tension thresholds
-            if (latest.TMWarnings.IndexOf("1") > 0)
+            if (latest.TMWarnings.IndexOf('1') > 0)
             {
                 winch.LiveData.TensionColor = "yellow";
-                if (latest.TMAlarms.IndexOf("1") > 0)
+                if (latest.TMAlarms.IndexOf('1') > 0)
                 {
                     winch.LiveData.TensionColor = "red";
                 }
@@ -427,11 +427,13 @@
             catch (SocketException ex)
             {
                 //Console.WriteLine($"Socket error: {ex.Message}");
+                await MessageBoxViewModel.DisplayMessage($"Error Message: {ex.Message}");
                 udpClient.Close();
             }
             catch (Exception ex)
             {
                 //Console.WriteLine($"An unexpected error occurred: {ex.Message}");
+                await MessageBoxViewModel.DisplayMessage($"Error Message: {ex.Message}");
                 udpClient.Close();
             }
 
@@ -482,10 +484,12 @@
                 client.Close();
             } 
             catch (SocketException ex) {
+                await MessageBoxViewModel.DisplayMessage($"Socket Exception: {ex.Message}");
                 client.Close();
             } 
             catch (Exception ex)
             {
+                await MessageBoxViewModel.DisplayMessage($"Exception: {ex.Message}");
                 client.Close();
             }
 
@@ -512,12 +516,19 @@
             //Parse incoming data function and store in DataPointModel
             bool maxChange = false;
             bool getTime = false;
-
-            lines = lines.Replace("$WIR", Environment.NewLine + "$WIR");
+            if (lines.Contains("$WIR")) 
+            {
+                lines = lines.Replace("$WIR", Environment.NewLine + "$WIR");   
+            }
+            
             //lines = lines.Replace("Cable Length", Environment.NewLine + "Cable Length");
             string pattern = @"Cable Length";
             string replacement = Environment.NewLine + pattern;
-            lines = Regex.Replace(lines, pattern, replacement);
+            if (lines.Contains("Cable Length"))
+            {
+                lines = Regex.Replace(lines, pattern, replacement);
+            }
+
             string[] strings = lines.Split(Environment.NewLine,
                             StringSplitOptions.RemoveEmptyEntries);
             winch.LiveData.SplitWireData = strings[0];
@@ -534,7 +545,7 @@
                 {
                     strID = strIn[0];
                 }
-               else if (strIn[0].Contains("RD"))
+                else if (strIn[0].Contains("RD"))
                 {
                     strID = "RD";
                 }
@@ -616,6 +627,10 @@
                     //Hawboldt SPRE-2036S UDP String
                     //WCWP Hawboldt small winches
                     case "$HWIR4":
+                        latest = new DataPointModel(strID, strIn[1], strIn[2], strIn[3], strIn[4], strIn[5], " ");
+                        break;
+                        //OS-30 Russ Hopcroft
+                    case "$HWIR5":
                         latest = new DataPointModel(strID, strIn[1], strIn[2], strIn[3], strIn[4], strIn[5], " ");
                         break;
                     //Mermac R30 string
@@ -705,14 +720,21 @@
                     //Look for TM warnings and alarms and set valvues
                     if (winch.TensionWarningLevel != string.Empty && winch.TensionAlarmLevel != string.Empty)
                     {
-                        if (latest.Tension > float.Parse(winch.TensionWarningLevel))
+                        if (float.TryParse(winch.TensionWarningLevel, out float TensionWarning))
                         {
-                            latest.TMAlarms = "00000001";
+                            if (latest.Tension > TensionWarning)
+                            {
+                                latest.TMAlarms = "00000001";
+                            }
                         }
-                        if (latest.Tension > float.Parse(winch.TensionAlarmLevel))
-                        {
-                            latest.TMAlarms = "00000001";
+                        if (float.TryParse(winch.TensionAlarmLevel, out float TensionAlarm)) 
+                        { 
+                           if (latest.Tension > TensionAlarm)
+                           {
+                               latest.TMAlarms = "00000001";
+                           }     
                         }
+
                     }
 
                     //Write data to logfile

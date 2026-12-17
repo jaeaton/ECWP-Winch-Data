@@ -274,6 +274,7 @@ namespace ViewModels
                                     //{ 
                                     //    lineData.DateAndTime = DateTime.Parse(data[1] + "T" + data[2]);
                                     //}
+                                    //lineData.DateAndTime = DateTime.Parse( data[1] + "T" + data[2]);
                                     lineData.TMAlarms = data[7];
                                     lineData.TMWarnings = data[8];
                                     /*
@@ -387,11 +388,11 @@ namespace ViewModels
                 }
             }
             //Plot Data
-            while (parseData.DataToPlot.Count > 0)
-            {
-                parseData.ChartData.AddData(parseData.DataToPlot[0]);
-                parseData.DataToPlot.RemoveAt(0);
-            }
+            //while (parseData.DataToPlot.Count > 0)
+            //{
+            //    parseData.ChartData.AddData(parseData.DataToPlot[0]);
+            //    parseData.DataToPlot.RemoveAt(0);
+            //}
         }
 
         //Step 3
@@ -579,7 +580,7 @@ namespace ViewModels
             //set the name of the config file
             string fileName = "ProcessConfig.txt";
             //set the path to application directory
-            string destPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, fileName);
+            string destPath = AppPaths.SettingsFile(fileName);
             try
             {
                 using (StreamReader stream = new StreamReader(destPath))

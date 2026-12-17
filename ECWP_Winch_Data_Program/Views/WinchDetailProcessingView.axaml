@@ -12,11 +12,11 @@
 		</StackPanel>
 		<StackPanel Orientation="Horizontal" Margin="2" IsVisible="{Binding CurrentWinch.ThreePeeEssSelected}">
 			<TextBlock Text="3PS ID Number" VerticalAlignment="Center" Width="120"/>
-			<TextBox Watermark="Enter ID" Text="{Binding CurrentWinch.Atlantis3PSWinchID}" Width="90" ToolTip.Tip="Enter the winch ID number. Atlantis only."/>
+			<TextBox PlaceholderText="Enter ID" Text="{Binding CurrentWinch.Atlantis3PSWinchID}" Width="90" ToolTip.Tip="Enter the winch ID number. Atlantis only."/>
 		</StackPanel>
 		<StackPanel Orientation="Horizontal" Margin="2">
 			<TextBlock Text="Minimum Payout" VerticalAlignment="Center" Width="120"/>
-			<ComboBox SelectedItem="{ Binding CurrentWinch.MinimumPayout, Mode=TwoWay }" Width="90" ItemsSource="{ Binding AvailablePayouts }"  SelectedIndex="6" ToolTip.Tip="Minimum payout that should be considered part of a cast."/>
+			<ComboBox SelectedItem="{ Binding CurrentWinch.MinimumPayout, Mode=TwoWay }" Width="90" ItemsSource="{ Binding AvailablePayouts }" SelectedIndex="6" ToolTip.Tip="Minimum payout that should be considered part of a cast."/>
 			<TextBlock Text="{ Binding CurrentWinch.PayoutConversionUnit }" VerticalAlignment="Center" Margin="2"/>
 		</StackPanel>
 		<StackPanel Orientation="Horizontal" Margin="2">

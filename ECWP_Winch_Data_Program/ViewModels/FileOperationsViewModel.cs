@@ -10,11 +10,11 @@
             //string stringDateTime = dateTime.ToString("yyyyMMddTHHmmssfff");
             string dateAndHour = dateTime.ToString("yyyyMMddHH");
             string dateOnly = dateTime.ToString("yyyyMM");
-            winch.MtnwWireLogName = $"{dateAndHour}_{_confDataStore.CruiseNameBox}_cast_{winch.CastNumber.ToString()}_{winch.WinchName}_short.log";
-            winch.UnolsWireLogName = $"{dateAndHour}_{_confDataStore.CruiseNameBox}_cast_{winch.CastNumber.ToString()}_{winch.WinchName}_UNOLS.log";
+            winch.MtnwWireLogName = $"{dateAndHour}_{_confDataStore.CruiseNameBox}_cast_{winch.CastNumber}_{winch.WinchName}_short.log";
+            winch.UnolsWireLogName = $"{dateAndHour}_{_confDataStore.CruiseNameBox}_cast_{winch.CastNumber}_{winch.WinchName}_UNOLS.log";
             winch.WinchLogName = $"{dateOnly}_{winch.WinchName}_Winch.log";
             winch.MaxWireLogName = $"{dateTime:yyyyMM}_{_confDataStore.CruiseNameBox}_{winch.WinchName}.log";
-            winch.WirePoolWireLogName = $"{dateTime.ToString("yyyy")}_{winch.WinchName}_Wire_Log";
+            winch.WirePoolWireLogName = $"{dateTime:yyyy}_{winch.WinchName}_Wire_Log";
             return winch;
         }
 
@@ -24,7 +24,7 @@
             //Set filname
             string fileName = "ecwp_dataconf.txt";
             //Set path to save config file (Application directory)
-            string destPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, fileName);
+            string destPath = AppPaths.SettingsFile(fileName);
             ConfigDataStore conf = _configDataStore;
             //Check for old file and remove old file
             if (File.Exists(destPath))
@@ -279,7 +279,7 @@
                     bool valid = ValidateCruiseViewModel.ValidateCastNumber(winch.CastNumber);
                     if (valid)
                     {
-                        lines.Add($"Cast Number,{winch.CastNumber.ToString()}");
+                        lines.Add($"Cast Number,{winch.CastNumber}");
                     }
                     else
                     {
@@ -414,7 +414,7 @@
             //set the name of the config file
             string fileName = "ecwp_dataconf.txt";
             //set the path to application directory
-            string destPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, fileName);
+            string destPath = AppPaths.SettingsFile(fileName);
             CommunicationModel tempComms = new();
             WinchModel winch = new();
             //winch = null;
@@ -713,7 +713,16 @@
                             //}
                             if (line.Substring(0, delim) == "Chart Time Span")
                             {
-                                winch.ChartTimeSpan = line.Substring(delim + 1);
+                                //winch.ChartTimeSpan = line.Substring(delim + 1);
+                                string timeSpan = line.Substring(delim + 1);
+                                if (timeSpan.Contains(':'))
+                                {
+                                    winch.ChartTimeSpan = timeSpan;
+                                }
+                                else
+                                {
+                                    winch.ChartTimeSpan =$"00:{timeSpan}";
+                                }
                             }
                             //if (line.Substring(0, delim) == "Plot Winch")
                             //{

@@ -90,11 +90,16 @@
         [ObservableProperty]
         private List<string> chartTimeSpanList = new List<string>
                                                             {
-                                                                "10",
-                                                                "20",
-                                                                "30",
-                                                                "45",
-                                                                "60"
+                                                                "00:10",
+                                                                "00:20",
+                                                                "00:30",
+                                                                "00:45",
+                                                                "01:00",
+                                                                "05:00",
+                                                                "10:00",
+                                                                "20:00",
+                                                                "30:00",
+                                                                "45:00"
                                                             };
 
         [ObservableProperty]

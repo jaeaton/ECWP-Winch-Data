@@ -177,10 +177,6 @@
                 {
                     HawboldtModel = "OS-30";
                 }
-                else
-                {
-                    HawboldtModel = "Unknown Hawboldt Model";
-                }
             }
             else
             {

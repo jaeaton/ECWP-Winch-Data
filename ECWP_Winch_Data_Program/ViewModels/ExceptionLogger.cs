@@ -20,19 +20,18 @@ namespace ViewModels
             };
         }
 
-        private static void LogExceptionToFile(Exception ex, string context)
+        private static void LogExceptionToFile(Exception? ex, string context)
         {
             // Define the log file path (e.g., in the user's desktop or application data folder)
-            string logFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ECWPDataCrashLog.txt");
-
             try
             {
+                string logFilePath = Path.Combine(AppPaths.DataDirectory, "ECWPDataCrashLog.txt");
                 using (StreamWriter writer = new StreamWriter(logFilePath, true)) // Append to the file
                 {
                     writer.WriteLine($"[{DateTime.Now}] {context}");
-                    writer.WriteLine($"Message: {ex.Message}");
-                    writer.WriteLine($"StackTrace: {ex.StackTrace}");
-                    if (ex.InnerException != null)
+                    writer.WriteLine($"Message: {ex?.Message}");
+                    writer.WriteLine($"StackTrace: {ex?.StackTrace}");
+                    if (ex?.InnerException != null)
                     {
                         writer.WriteLine($"Inner Exception Message: {ex.InnerException.Message}");
                         writer.WriteLine($"Inner Exception StackTrace: {ex.InnerException.StackTrace}");

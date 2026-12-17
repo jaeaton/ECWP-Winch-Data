@@ -55,10 +55,12 @@
             ConfigDataStore _config = MainViewModel._configDataStore;
             //ParseDataStore ParseData = ProcessDataViewModel.ParseData;
             _parseData.FileList.Clear();
-            _parseData.FileList = new Store.SortableObservableCollection<string>();//SortableObservableCollection<string>();
+            //_parseData.FileList = new Store.SortableObservableCollection<string>();//SortableObservableCollection<string>();
+            _parseData.FileList = new ObservableCollection<string>();
+            List<string> files = new List<string>();
             DirectoryInfo di = new DirectoryInfo(_config.CurrentWinch.RawLogDirectory);
 
-            _parseData.FileList.Clear();
+            //_parseData.FileList.Clear();
             string extension;
             //Set File extension
             switch (_config.CurrentWinch.WinchLogType)
@@ -102,8 +104,14 @@
             {
                 foreach (var fi in di.GetFiles(extension, SearchOption.AllDirectories))
                 {
-                    _parseData.FileList.Add($"{fi.DirectoryName}\\{fi.Name}");//fi.Name);
+                    if (fi.DirectoryName != null)
+                    {
+                        string fullPath = Path.Combine(fi.DirectoryName, fi.Name);
+                        files.Add(fullPath);
+                    }
                 }
+                files.Sort();
+                _parseData.FileList = new ObservableCollection<string>(files);
                 _parseData.NumberOfFiles = _parseData.FileList.Count;
                 //ParseData.FileList;//Sort();
             }
