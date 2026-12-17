@@ -10,7 +10,7 @@
 			<RowDefinition Height="Auto"/>
 			<RowDefinition Height="*"/>
 			
-			<RowDefinition Height="*"/> 
+			<!--RowDefinition Height="*"/--> 
 		
 		</Grid.RowDefinitions>
 		<v:WinchDetailLogProcessingControlsView Grid.Row="0"/>
