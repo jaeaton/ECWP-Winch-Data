@@ -332,11 +332,11 @@ namespace ViewModels
                 if (filesService is null) throw new NullReferenceException("Missing File Service instance.");
 
                 var file = await filesService.SaveFileAsync(extension, windowTitle, _configDataStore.CurrentWinch.WinchName + extension);
-                if (file is null) return AppDomain.CurrentDomain.BaseDirectory;
+                if (file is null) return AppPaths.DefaultLogDirectory;
                 else
                 {
                     FileInfo fileInfo = new(file.TryGetLocalPath()!.ToString());
-                    if (fileInfo.DirectoryName == null) return AppDomain.CurrentDomain.BaseDirectory;
+                    if (fileInfo.DirectoryName == null) return AppPaths.DefaultLogDirectory;
                     else
                     {
                         return fileInfo.DirectoryName;
@@ -347,7 +347,7 @@ namespace ViewModels
             {
                 ErrorMessages?.Add(e.Message);
                 //await MessageBoxViewModel.DisplayMessage($"File error: {e.Message}");
-                return AppDomain.CurrentDomain.BaseDirectory;
+                return AppPaths.DefaultLogDirectory;
             }
         }
 
