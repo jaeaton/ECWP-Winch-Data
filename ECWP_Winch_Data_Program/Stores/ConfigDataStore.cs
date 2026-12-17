@@ -117,6 +117,7 @@
                                                                 "3PS",
                                                                 "Mermac R30",
                                                                 "Odim",
+                                                                "OS-42",
                                                                 "MTNW 1",
                                                                 "MTNW Legacy",
                                                                 "Hawboldt SPRE-3464",

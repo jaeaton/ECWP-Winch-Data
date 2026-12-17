@@ -25,6 +25,9 @@
                 case "OS-30":
                     ResponseData = OS_30(byteArray);
                     return ResponseData;
+                //case "OS-42":
+                //    ResponseData = OS_42(byteArray);
+                //    return ResponseData;
 
                 default:
                     return ResponseData;
@@ -268,9 +271,16 @@
             ResponseData = $"$HWIR5,{year}-{month}-{day},{hour}:{minute}:{second},{tension},{speed},{payout}";
             return ResponseData;
         }
+        //private string OS_42(byte[] byteArray)
+        //{
+        //    string ResponseData = string.Empty;
+                        
+        //    //Form data into string
+        //    ResponseData = $"$HWIR6,{year}-{month}-{day},{hour}:{minute}:{second},{tension},{speed},{payout}";
+        //    return ResponseData;
+        //}
 
-           
-        
+
         private string OneByteInt(byte[] bytes1)
         {
             //int Int = BitConverter.ToInt16(bytes1);

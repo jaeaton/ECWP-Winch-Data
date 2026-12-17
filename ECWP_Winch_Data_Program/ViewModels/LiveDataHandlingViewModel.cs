@@ -553,6 +553,11 @@
                 {
                     strID = "ODIM";
                 }
+                else if (winch.InputCommunication.DataProtocol == "OS-42")
+                {
+                    strID ="$OS-42";
+                }
+                
                 else
                 {
                     strID = strIn[0].Replace("0", string.Empty);
@@ -661,7 +666,20 @@
                             latest = new DataPointModel("ODIM","","", tension[1], speed[1], payout[1],"");                            
                         }
                         break;                       
+                    case "$OS-42":
+                        //if (winch.InputCommunication.DataProtocol == "OS-42")
+                        {
+                            getTime = true;
+                            strIn[0] = strIn[0].Replace(" ", string.Empty);
+                            strIn[1] = strIn[1].Replace(" ", string.Empty);
+                            strIn[2] = strIn[2].Replace(" ", string.Empty);
 
+                            string ten = strIn[0].Substring(1);
+                            string pay = strIn[1];
+                            string spd = strIn[2];
+                            latest = new DataPointModel("$OS-42", "", "",ten,spd,pay, "");
+                        }
+                        break;
                     default:
                         if (strIn.Length == 9 && winch.InputCommunication.DataProtocol == "3PS")
                         {
